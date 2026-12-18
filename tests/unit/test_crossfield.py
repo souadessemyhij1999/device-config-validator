@@ -8,6 +8,7 @@ from devcheck.rules import FieldSpec, RuleSet
 FIELDS = {
     "program": FieldSpec("string"), "temp_c": FieldSpec("integer"), "rpm": FieldSpec("integer"),
     "steam": FieldSpec("boolean"), "tank_ml": FieldSpec("integer"), "limit_c": FieldSpec("integer"),
+    "door_lock": FieldSpec("boolean"),
 }
 
 
@@ -78,8 +79,9 @@ def test_boundary_of_a_rule_constraint_is_allowed():
     ({"forbidden": True}, MISSING, True), ({"forbidden": True}, 5, False),
 ])
 def test_then_constraints(constraint, value, ok):
-    rule = {"id": "R2", "when": {"steam": {"eq": True}}, "then": {"tank_ml": constraint}}
-    config = set_path(set_path(BASE, "steam", True), "tank_ml", value)
+    target = "door_lock" if isinstance(value, bool) else "tank_ml"     # each value goes to a field of its type
+    rule = {"id": "R2", "when": {"steam": {"eq": True}}, "then": {target: constraint}}
+    config = set_path(set_path(BASE, "steam", True), target, value)
     assert (run(config, rule) == []) is ok
 
 
