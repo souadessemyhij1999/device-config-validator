@@ -32,11 +32,11 @@ def test_no_json_files_found_is_a_usage_error(tmp_path, capsys):
     assert "no .json files" in capsys.readouterr().err
 
 
-def test_json_output_to_a_file(samples_dir, tmp_path, capsys):
+def test_json_output_to_a_file(samples_dir, expected_issues, tmp_path, capsys):
     out = tmp_path / "result.json"
     main(["validate", str(samples_dir / "invalid"), "--format", "json", "--output", str(out)])
     data = json.loads(out.read_text())
-    assert data["summary"]["failed"] == 14
+    assert data["summary"]["failed"] == sum(k.startswith("invalid/") for k in expected_issues)
     assert "wrote" in capsys.readouterr().err
 
 
