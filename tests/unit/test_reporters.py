@@ -94,3 +94,9 @@ def test_junit_strict_turns_warnings_into_failures():
     warn = Report("w.json", "oven", [Issue("W502", Severity.WARNING, "model", "not in catalog")])
     case = ET.fromstring(render([warn], "junit", strict=True)).find("testsuite/testcase")
     assert case.find("failure") is not None
+
+
+def test_html_counts_are_singular_or_plural():
+    one = Report("a.json", "oven", [Issue("E101", Severity.ERROR, "model", "missing", hint="x")])
+    out = render([one, BAD], "html")
+    assert "1 error<" in out and "1 errors" not in out and "1 warning<" in out

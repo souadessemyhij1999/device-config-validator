@@ -18,7 +18,7 @@ def samples_dir() -> Path:
 
 @pytest.fixture(scope="session")
 def expected_issues() -> dict[str, list[str]]:
-    return json.loads((SAMPLES / "expected_issues.json").read_text(encoding="utf-8"))
+    return json.loads((ROOT / "tests" / "golden" / "expected_issues.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture

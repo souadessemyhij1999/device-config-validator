@@ -81,8 +81,8 @@ def render(reports: list[Report], strict: bool = False, title: str = "Configurat
     rows = []
     for r in reports:
         status = "FAIL" if not r.passed(strict) else ("WARN" if r.warnings else "PASS")
-        cnt = ", ".join(x for x in (f"{len(r.errors)} errors" if r.errors else "",
-                                    f"{len(r.warnings)} warnings" if r.warnings else "") if x) or "clean"
+        cnt = ", ".join(x for x in (_plural(len(r.errors), "error"), _plural(len(r.warnings), "warning"))
+                        if x) or "clean"
         issues = []
         for i, line in zip(r.sorted_issues(), issue_lines(r), strict=True):
             sev = "error" if i.severity is Severity.ERROR else "warning"
@@ -105,6 +105,10 @@ def render(reports: list[Report], strict: bool = False, title: str = "Configurat
 <footer>devcheck · run <code>devcheck explain CODE</code> for what each code means</footer></main>
 <script>{JS}</script></body></html>
 """
+
+
+def _plural(n: int, word: str) -> str:
+    return "" if n == 0 else f"{n} {word}{'' if n == 1 else 's'}"
 
 
 def _card(n, label, colour="var(--ink)") -> str:

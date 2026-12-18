@@ -1,4 +1,5 @@
-"""Golden files: every sample config must produce exactly the issue codes listed in expected_issues.json."""
+"""Golden files: every sample config must produce exactly the issue codes listed in
+tests/golden/expected_issues.json (kept out of samples/ so that `devcheck validate samples` only sees configs)."""
 import pytest
 
 from devcheck.validator import Validator
@@ -9,7 +10,7 @@ pytestmark = pytest.mark.integration
 def _cases():
     import json
     from pathlib import Path
-    data = json.loads((Path(__file__).resolve().parents[2] / "samples" / "expected_issues.json").read_text())
+    data = json.loads((Path(__file__).resolve().parents[1] / "golden" / "expected_issues.json").read_text())
     return sorted(data.items())
 
 
@@ -20,8 +21,8 @@ def test_sample_produces_exactly_the_expected_codes(samples_dir, relpath, codes)
 
 
 def test_every_sample_file_has_an_expectation(samples_dir, expected_issues):
-    on_disk = {str(p.relative_to(samples_dir)) for p in samples_dir.glob("*/*.json")}
-    assert on_disk == set(expected_issues)
+    on_disk = {p.relative_to(samples_dir).as_posix() for p in samples_dir.rglob("*.json")}
+    assert on_disk == set(expected_issues)            # also: nothing but configs lives under samples/
 
 
 def test_every_issue_has_a_path_message_and_hint(samples_dir):
