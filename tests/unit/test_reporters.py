@@ -81,3 +81,16 @@ def test_html_report_is_self_contained_and_escaped():
 def test_unknown_format_is_rejected():
     with pytest.raises(ValueError):
         render(ALL, "yaml")
+
+
+def test_junit_puts_warnings_of_a_passing_file_in_system_out():
+    warn = Report("w.json", "oven", [Issue("W502", Severity.WARNING, "model", "not in catalog")])
+    case = ET.fromstring(render([warn], "junit")).find("testsuite/testcase")
+    assert case.find("failure") is None
+    assert "W502" in case.find("system-out").text
+
+
+def test_junit_strict_turns_warnings_into_failures():
+    warn = Report("w.json", "oven", [Issue("W502", Severity.WARNING, "model", "not in catalog")])
+    case = ET.fromstring(render([warn], "junit", strict=True)).find("testsuite/testcase")
+    assert case.find("failure") is not None

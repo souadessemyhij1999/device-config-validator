@@ -118,3 +118,25 @@ def test_unknown_operator_is_a_rule_file_bug_and_fails_loudly():
     rule = {"id": "BAD", "when": {"rpm": {"about": 5}}, "then": {}}
     with pytest.raises(ValueError, match="BAD"):
         run(BASE, rule)
+
+
+def test_condition_against_a_value_of_another_type_does_not_hold():
+    assert condition_holds({"gt": 7}, "abc") is False          # "abc" > 7 would raise in Python
+
+
+def test_not_in_constraint():
+    rule = {"id": "R4", "when": {"steam": {"eq": True}}, "then": {"program": {"not_in": ["quick"]}}}
+    config = set_path(BASE, "steam", True)
+    assert run(set_path(config, "program", "wool"), rule) == []
+    assert [i.code for i in run(set_path(config, "program", "quick"), rule)] == ["E301"]
+
+
+def test_unknown_comparison_in_a_rule_file_fails_loudly():
+    with pytest.raises(ValueError, match="C9"):
+        run(BASE, {"id": "C9", "compare": ["temp_c", "=<", "limit_c"]})
+
+
+def test_unknown_then_constraint_fails_loudly():
+    with pytest.raises(ValueError, match="R9"):
+        run(set_path(BASE, "steam", True), {"id": "R9", "when": {"steam": {"eq": True}},
+                                            "then": {"tank_ml": {"atleast": 5}}})

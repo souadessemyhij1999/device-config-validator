@@ -33,3 +33,13 @@ def test_missing_top_level_key_points_at_line_1():
 
 def test_empty_path_is_line_1():
     assert locate(TEXT, "") == 1
+
+
+def test_escaped_quotes_inside_strings_do_not_confuse_the_scanner():
+    text = '{\n  "note": "say \\"hi\\": twice",\n  "model": "WM-8A"\n}'
+    assert locate(text, "model") == 3
+
+
+def test_keys_inside_arrays_of_objects():
+    text = '{\n  "zones": [\n    {"id": 1},\n    {"id": 2}\n  ],\n  "after": 1\n}'
+    assert locate(text, "after") == 6

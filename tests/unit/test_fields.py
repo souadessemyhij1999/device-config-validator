@@ -110,3 +110,14 @@ def test_device_type_itself_is_not_an_unknown_field():
 
 def test_object_where_a_value_is_expected_is_a_type_error():
     assert codes(with_value("slots", {"count": 2})) == ["E102"]
+
+
+def test_a_rule_file_with_an_unknown_type_fails_loudly():
+    from devcheck.checks.fields import type_ok
+    with pytest.raises(ValueError):
+        type_ok(1, "decimal")
+
+
+def test_type_message_describes_null_clearly():
+    (issue,) = check_fields(with_value("slots", None), RULES)
+    assert "null" in issue.message
