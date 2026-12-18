@@ -19,3 +19,8 @@ n,commit,kind,tests,passed,failing,subject
 18,45289b5,red,253,252,1,test: invalid values must not trigger cross-field rules; generator supplies fixed (red)
 19,fa5a171,green,253,253,0,fix: cross-field rules only trigger on valid values (green)
 20,3196617,other,303,303,0,test: pin behaviour exposed by mutation testing (score 76.7% -> 96.4%); add mutation and fault-injection scripts and results
+21,df7189f,green,304,304,0,"fix: keep golden expectations out of samples/, correct singular counts in the HTML report"
+22,68f6425,red,306,304,2,test: coloured terminal output keeps its columns; singular counts in the summary (red)
+23,116dbdd,green,306,306,0,fix: coloured terminal output keeps its columns; singular counts in the summary (green)
+24,e66a7a5,other,306,306,0,"test: run on Python 3.10-3.13 and Windows (JSON error column differs by version, paths by OS)"
+25,53ed2ee,other,306,306,0,"README, CI workflow, evaluation scripts, charts, demo GIF and example HTML report"

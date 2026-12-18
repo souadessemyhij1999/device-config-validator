@@ -136,7 +136,6 @@ def main():
     out = ROOT / "assets" / "demo.gif"
     images[0].save(out, save_all=True, append_images=images[1:], duration=[d for _, d in frames], loop=0,
                    optimize=False)
-    frames[len(frames) // 2][0].save(ROOT / "assets" / "demo_still.png")
     print(f"wrote {out} ({len(images)} frames, {out.stat().st_size / 1e6:.1f} MB)")
 
 

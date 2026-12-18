@@ -43,13 +43,14 @@ def tdd_history():
     ax.bar(x, passed, width=0.72, color=GOOD, edgecolor=SURFACE, linewidth=2, label="passing")
     ax.bar(x, failing, width=0.72, bottom=passed, color=CRITICAL, edgecolor=SURFACE, linewidth=2,
            label="failing (written before the code)")
-    labels = {"red": "red", "green": "green", "refactor": "refactor", "other": "tests"}
+    labels = {"red": "red", "green": "green", "refactor": "refactor"}
     for i, r in enumerate(rows):
         total = int(r["tests"])
         if r["kind"] == "red" and int(r["failing"]):
             ax.text(i, total + 6, f"+{r['failing']}", ha="center", va="bottom", fontsize=9, color=CRITICAL,
                     fontweight="bold")
-        ax.text(i, -14, labels[r["kind"]], ha="center", va="top", fontsize=8.5, rotation=90,
+        label = labels.get(r["kind"]) or ("tests" if r["subject"].startswith("test") else "docs")
+        ax.text(i, -14, label, ha="center", va="top", fontsize=8.5, rotation=90,
                 color=CRITICAL if r["kind"] == "red" else (GOOD if r["kind"] == "green" else INK2))
     ax.set_xticks(list(x), [r["commit"] for r in rows], fontsize=8, rotation=90, color=INK2)
     ax.tick_params(axis="x", pad=52, length=0)

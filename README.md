@@ -23,8 +23,8 @@ fridge-freezers) and tells you, before the file goes anywhere near a device or a
 
 Every finding has a stable code, the exact field and line, a plain message and a hint on how to fix it.
 
-I built it test-first, red, green, refactor, and the git history shows it: every feature commit is preceded by a
-commit that only adds failing tests. After the features were done I used two harder checks than coverage,
+I built it test-first, red, green, refactor, and the git history shows it: every feature commit, and all but one
+bug fix, is preceded by a commit that only adds failing tests. After the features were done I used two harder checks than coverage,
 fault injection and mutation testing, to find what my tests were still missing.
 
 ## Why I built this
@@ -130,7 +130,9 @@ every commit and runs its tests, which produces this chart from the real history
 
 ![tests per commit](assets/tdd_history.png)
 
-The red bars are tests that existed before the code they test. Two of my own test expectations were wrong along
+The red bars are tests that existed before the code they test. The one fix without its own red commit is the
+golden file moving out of `samples/`, where the test and the move had to land together. Two of my own test
+expectations were wrong along
 the way, and I kept those corrections in the history rather than hiding them: Python 3.13 reports a trailing
 comma at the comma itself (column 8), older versions one column later, so the test now accepts both.
 
