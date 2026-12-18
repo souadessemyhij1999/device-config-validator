@@ -23,15 +23,17 @@ def render(reports: list[Report], color: bool = False, quiet: bool = False, stri
             continue
         counts = []
         if r.errors:
-            counts.append(c(RED, f"{len(r.errors)} error{'s' * (len(r.errors) != 1)}"))
+            counts.append(c(RED, _n(len(r.errors), "error")))
         if r.warnings:
-            counts.append(c(YELLOW, f"{len(r.warnings)} warning{'s' * (len(r.warnings) != 1)}"))
+            counts.append(c(YELLOW, _n(len(r.warnings), "warning")))
         badge = c(BADGE[status] + BOLD, f" {status} ")
-        out.append(f"{badge} {r.source:<{width}}  {c(DIM, r.device_type or '-'):<16} {', '.join(counts)}".rstrip())
+        # pad the plain text first, then colour it: escape codes have no width on screen
+        device = c(DIM, f"{r.device_type or '-':<16}")
+        out.append(f"{badge} {r.source:<{width}}  {device} {', '.join(counts)}".rstrip())
         for issue, line in zip(r.sorted_issues(), issue_lines(r), strict=True):
             colour = RED if issue.severity is Severity.ERROR else YELLOW
             where = f"{issue.path or '(file)'}" + (f":{line}" if line else "")
-            out.append(f"       {c(colour + BOLD, issue.code)}  {c(CYAN, where):<28} {issue.message}")
+            out.append(f"       {c(colour + BOLD, issue.code)}  {c(CYAN, f'{where:<28}')} {issue.message}")
             if issue.hint:
                 out.append(f"       {' ' * 4}  {c(DIM, '-> ' + issue.hint)}")
     s = summary(reports, strict)
@@ -40,6 +42,10 @@ def render(reports: list[Report], color: bool = False, quiet: bool = False, stri
     parts = [f"{s['files']} files", c(GREEN, f"{s['passed']} passed"), c(RED, f"{s['failed']} failed")]
     if warn_only:
         parts.append(c(YELLOW, f"{warn_only} with warnings"))
-    parts.append(f"{s['errors']} errors, {s['warnings']} warnings")
+    parts.append(f"{_n(s['errors'], 'error')}, {_n(s['warnings'], 'warning')}")
     out.append(" | ".join(parts))
     return "\n".join(out) + "\n"
+
+
+def _n(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
