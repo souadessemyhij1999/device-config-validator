@@ -1,0 +1,21 @@
+n,commit,kind,tests,passed,failing,subject
+1,0ad46ba,other,0,0,0,"Project skeleton: package layout, pytest and coverage config"
+2,e08e44e,red,27,0,27,"test: issue model, dotted paths and JSON loading (red)"
+3,a07b01f,green,27,27,0,"feat: issue model, dotted paths and JSON loading with line/column errors (green)"
+4,f9167b4,red,73,27,46,"test: field checks with boundary values, rule file consistency (red)"
+5,59324ab,green,73,73,0,"feat: rule files for four appliances, field checks with typo suggestions (green)"
+6,c1056bd,red,115,73,42,test: cross-field rules (when / then / compare) (red)
+7,d7cef24,green,115,115,0,feat: cross-field rule engine with when/then/compare (green)
+8,a9e7a66,red,156,115,41,"test: market, power budget and firmware checks, catalog with mocks (red)"
+9,3fe18eb,green,156,156,0,"feat: market, power budget, firmware feature and catalog checks (green)"
+10,49a945e,red,200,156,44,test: validator orchestration and golden sample files (red)
+11,795e037,green,200,200,0,"feat: Validator ties loading, field, rule and system checks together (green)"
+12,05861dd,red,236,200,36,"test: line locator, output formats and command line (red)"
+13,8044da4,green,236,236,0,"feat: text, JSON, JUnit, GitHub and HTML output; CLI with validate/report/rules/explain (green)"
+14,5bcd270,refactor,236,236,0,refactor: one helper for 'present and correctly typed' shared by rules and system checks; lint clean
+15,35a96be,other,246,246,0,"test: edge cases found through coverage (type mismatches in conditions, escaped quotes, strict JUnit)"
+16,b725af0,red,252,247,5,"test: one mistake should be reported once, found by the new fault-injection script (red)"
+17,7ab447a,green,252,252,0,fix: report each mistake once: rules and system checks skip values that failed their own field check (green)
+18,45289b5,red,253,252,1,test: invalid values must not trigger cross-field rules; generator supplies fixed (red)
+19,fa5a171,green,253,253,0,fix: cross-field rules only trigger on valid values (green)
+20,3196617,other,303,303,0,test: pin behaviour exposed by mutation testing (score 76.7% -> 96.4%); add mutation and fault-injection scripts and results
