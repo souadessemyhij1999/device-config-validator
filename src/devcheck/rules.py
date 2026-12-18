@@ -8,7 +8,7 @@ from __future__ import annotations
 import difflib
 import json
 from dataclasses import dataclass, field
-from functools import lru_cache
+from functools import cache
 from importlib.resources import files
 from typing import Any
 
@@ -50,7 +50,7 @@ def list_device_types() -> list[str]:
     return sorted(p.name[:-5] for p in _rules_dir().iterdir() if p.name.endswith(".json"))
 
 
-@lru_cache(maxsize=None)
+@cache
 def load_rules(device_type: str) -> RuleSet:
     known = list_device_types()
     if device_type not in known:

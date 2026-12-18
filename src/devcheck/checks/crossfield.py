@@ -16,7 +16,7 @@ import operator
 from ..issues import Issue, Severity
 from ..paths import MISSING, get_path
 from ..rules import RuleSet
-from .fields import fmt, type_ok
+from .fields import fmt, typed_value
 
 CONDITIONS = {
     "eq": lambda v, x: v == x,
@@ -88,9 +88,8 @@ def check_rules(config: dict, rules: RuleSet) -> list[Issue]:
                 continue
             for path, constraint in rule.get("then", {}).items():
                 value = get_path(config, path)
-                spec = rules.fields.get(path)
-                if value is not MISSING and spec is not None and not type_ok(value, spec.type):
-                    continue
+                if value is not MISSING and typed_value(config, rules, path) is MISSING:
+                    continue                              # present but wrongly typed: already an E102
                 problem = _violation(constraint, value)
                 if problem:
                     issues.append(Issue("E301", Severity.ERROR, path, rule.get("message", f"rule {rid} violated"),
@@ -104,13 +103,9 @@ def check_rules(config: dict, rules: RuleSet) -> list[Issue]:
 
 def _compare(config, rules, rule, rid) -> list[Issue]:
     left, op, right = rule["compare"]
-    a, b = get_path(config, left), get_path(config, right)
+    a, b = typed_value(config, rules, left), typed_value(config, rules, right)
     if a is MISSING or b is MISSING:
         return []
-    for path, v in ((left, a), (right, b)):
-        spec = rules.fields.get(path)
-        if spec is not None and not type_ok(v, spec.type):
-            return []
     if op not in COMPARE:
         raise ValueError(f"unknown comparison {op!r}")
     if COMPARE[op](a, b):

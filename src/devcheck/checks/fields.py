@@ -23,6 +23,18 @@ def type_ok(value, expected: str) -> bool:
     raise ValueError(f"unknown field type {expected!r}")
 
 
+def typed_value(config: dict, rules: RuleSet, path: str):
+    """The value at path if it is present and has its declared type, otherwise MISSING.
+
+    Rules and system checks only reason about values that passed their own field check: a wrongly typed value
+    has already been reported once (E102) and must not crash a comparison or be reported a second time."""
+    value = get_path(config, path)
+    spec = rules.fields.get(path)
+    if value is MISSING or (spec is not None and not type_ok(value, spec.type)):
+        return MISSING
+    return value
+
+
 def fmt(value, unit: str = "") -> str:
     if isinstance(value, float) and value.is_integer():
         value = int(value)

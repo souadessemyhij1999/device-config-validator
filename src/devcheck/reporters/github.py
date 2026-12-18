@@ -16,7 +16,7 @@ def _prop(s: str) -> str:
 def render(reports: list[Report], **_) -> str:
     out = []
     for r in reports:
-        for issue, line in zip(r.sorted_issues(), issue_lines(r)):
+        for issue, line in zip(r.sorted_issues(), issue_lines(r), strict=True):
             kind = "error" if issue.severity is Severity.ERROR else "warning"
             props = f"file={_prop(r.source)}" + (f",line={line}" if line else "")
             props += f",title={_prop(f'{issue.code} {issue.path}'.strip())}"

@@ -28,7 +28,7 @@ def render(reports: list[Report], color: bool = False, quiet: bool = False, stri
             counts.append(c(YELLOW, f"{len(r.warnings)} warning{'s' * (len(r.warnings) != 1)}"))
         badge = c(BADGE[status] + BOLD, f" {status} ")
         out.append(f"{badge} {r.source:<{width}}  {c(DIM, r.device_type or '-'):<16} {', '.join(counts)}".rstrip())
-        for issue, line in zip(r.sorted_issues(), issue_lines(r)):
+        for issue, line in zip(r.sorted_issues(), issue_lines(r), strict=True):
             colour = RED if issue.severity is Severity.ERROR else YELLOW
             where = f"{issue.path or '(file)'}" + (f":{line}" if line else "")
             out.append(f"       {c(colour + BOLD, issue.code)}  {c(CYAN, where):<28} {issue.message}")

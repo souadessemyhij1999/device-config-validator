@@ -10,9 +10,9 @@ from collections.abc import Callable
 
 from ..firmware import CatalogUnavailable, FirmwareCatalog, parse_version
 from ..issues import Issue, Severity
-from ..paths import MISSING, get_path
+from ..paths import MISSING
 from ..rules import RuleSet
-from .fields import fmt, type_ok
+from .fields import fmt, typed_value
 
 # supply voltage range and frequency per market
 MARKETS = {
@@ -20,27 +20,18 @@ MARKETS = {
 }
 
 
-def _good(config: dict, rules: RuleSet, path: str):
-    """The value at path if it exists and has the declared type, otherwise MISSING."""
-    value = get_path(config, path)
-    spec = rules.fields.get(path)
-    if value is MISSING or (spec is not None and not type_ok(value, spec.type)):
-        return MISSING
-    return value
-
-
 def market_electrical(config, rules, catalog) -> list[Issue]:
-    market = _good(config, rules, "market")
+    market = typed_value(config, rules, "market")
     if market not in MARKETS:
         return []
     (lo, hi), hz = MARKETS[market]
     out = []
-    volts = _good(config, rules, "electrical.voltage_v")
+    volts = typed_value(config, rules, "electrical.voltage_v")
     if volts is not MISSING and not lo <= volts <= hi:
         out.append(Issue("E302", Severity.ERROR, "electrical.voltage_v",
                          f"{fmt(volts, 'V')} does not match the {market} supply ({lo} to {hi} V)",
                          hint=f"use a {market} variant rated {lo} to {hi} V, or change the market"))
-    freq = _good(config, rules, "electrical.frequency_hz")
+    freq = typed_value(config, rules, "electrical.frequency_hz")
     if freq is not MISSING and freq != hz:
         out.append(Issue("E302", Severity.ERROR, "electrical.frequency_hz",
                          f"{freq} Hz does not match the {market} grid ({hz} Hz)",
@@ -49,9 +40,9 @@ def market_electrical(config, rules, catalog) -> list[Issue]:
 
 
 def power_budget(config, rules, catalog) -> list[Issue]:
-    volts = _good(config, rules, "electrical.voltage_v")
-    amps = _good(config, rules, "electrical.max_current_a")
-    heater = _good(config, rules, "heater_power_w")
+    volts = typed_value(config, rules, "electrical.voltage_v")
+    amps = typed_value(config, rules, "electrical.max_current_a")
+    heater = typed_value(config, rules, "heater_power_w")
     if MISSING in (volts, amps, heater):
         return []
     available = volts * amps
@@ -66,12 +57,12 @@ def power_budget(config, rules, catalog) -> list[Issue]:
 
 
 def firmware_features(config, rules, catalog) -> list[Issue]:
-    version = parse_version(_good(config, rules, "firmware"))
+    version = parse_version(typed_value(config, rules, "firmware"))
     if version is None:
         return []
     out = []
     for path, needed in rules.extras.get("firmware_features", {}).items():
-        if _good(config, rules, path) is True and version < parse_version(needed):
+        if typed_value(config, rules, path) is True and version < parse_version(needed):
             out.append(Issue("E304", Severity.ERROR, path,
                              f"{path} needs firmware {needed} or newer, this unit has {config['firmware']}",
                              hint=f"update the firmware to {needed}+ or switch the feature off"))
@@ -81,8 +72,8 @@ def firmware_features(config, rules, catalog) -> list[Issue]:
 def firmware_catalog(config, rules, catalog: FirmwareCatalog | None) -> list[Issue]:
     if catalog is None:
         return []
-    model = _good(config, rules, "model")
-    firmware = _good(config, rules, "firmware")
+    model = typed_value(config, rules, "model")
+    firmware = typed_value(config, rules, "firmware")
     version = parse_version(firmware)
     if model is MISSING or version is None:
         return []

@@ -84,7 +84,7 @@ def render(reports: list[Report], strict: bool = False, title: str = "Configurat
         cnt = ", ".join(x for x in (f"{len(r.errors)} errors" if r.errors else "",
                                     f"{len(r.warnings)} warnings" if r.warnings else "") if x) or "clean"
         issues = []
-        for i, line in zip(r.sorted_issues(), issue_lines(r)):
+        for i, line in zip(r.sorted_issues(), issue_lines(r), strict=True):
             sev = "error" if i.severity is Severity.ERROR else "warning"
             where = escape(i.path or "(file)") + (f":{line}" if line else "")
             issues.append(f'<div class="issue"><span class="code {sev}">{i.code}</span><span class="path">{where}'
