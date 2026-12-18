@@ -33,5 +33,6 @@
      "message": "the eco programme needs at least 120 minutes and washes at 60 °C or less"}
   ],
   "checks": ["market_electrical", "power_budget", "firmware_features", "firmware_catalog"],
-  "firmware_features": {"features.steam": "3.0.0"}
+  "firmware_features": {"features.steam": "3.0.0"},
+  "base_load_w": 300
 }

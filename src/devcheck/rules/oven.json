@@ -33,5 +33,6 @@
      "message": "an oven with steam must state its water tank size"}
   ],
   "checks": ["market_electrical", "power_budget", "firmware_features", "firmware_catalog"],
-  "firmware_features": {"features.steam": "4.2.0", "features.meat_probe": "3.0.0"}
+  "firmware_features": {"features.steam": "4.2.0", "features.meat_probe": "3.0.0"},
+  "base_load_w": 150
 }

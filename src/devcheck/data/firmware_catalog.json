@@ -1,0 +1,14 @@
+{
+  "_comment": "Example catalog: minimum supported firmware per model, and builds withdrawn from the field. Invented for this project.",
+  "models": {
+    "WM-8A":  {"min_firmware": "2.4.0", "recalled": ["3.1.0"]},
+    "WM-9B":  {"min_firmware": "3.0.0", "recalled": []},
+    "WM-10C": {"min_firmware": "3.2.0", "recalled": []},
+    "DW-14S": {"min_firmware": "1.8.0", "recalled": ["2.0.1"]},
+    "DW-13A": {"min_firmware": "1.8.0", "recalled": []},
+    "OV-71P": {"min_firmware": "4.0.0", "recalled": ["4.3.0"]},
+    "OV-65C": {"min_firmware": "3.5.0", "recalled": []},
+    "FF-186": {"min_firmware": "1.2.0", "recalled": []},
+    "FF-203": {"min_firmware": "2.0.0", "recalled": ["2.2.0"]}
+  }
+}

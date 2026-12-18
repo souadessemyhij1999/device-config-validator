@@ -34,5 +34,6 @@
      "message": "energy class A and B models use a defrost heater of 250 W or less"}
   ],
   "checks": ["market_electrical", "power_budget", "firmware_features", "firmware_catalog"],
-  "firmware_features": {"features.ice_maker": "2.0.0"}
+  "firmware_features": {"features.ice_maker": "2.0.0"},
+  "base_load_w": 150
 }
