@@ -116,3 +116,9 @@ def test_one_mistake_is_reported_once(validator, valid_config, name, changes, ex
 def test_rules_still_fire_when_the_field_itself_is_fine(validator, valid_config):
     report = validator.validate(valid_config("washing_machine_us_wool", **{"program.spin_rpm": 1200}))
     assert [i.code for i in report.issues] == ["E301"]
+
+
+def test_a_rule_is_not_triggered_by_a_value_that_is_itself_invalid(validator, valid_config):
+    # 80 dH is above the 50 dH limit; it must not also trigger "hard water needs salt"
+    config = valid_config("dishwasher_de", **{"water.hardness_dh": 80, "water.salt_enabled": False})
+    assert [i.code for i in validator.validate(config).issues] == ["E202"]

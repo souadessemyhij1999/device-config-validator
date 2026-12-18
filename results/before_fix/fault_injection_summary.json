@@ -1,0 +1,89 @@
+{
+  "cases": 5600,
+  "per_fault": {
+    "missing_required": {
+      "n": 400,
+      "expected_code": "E101",
+      "detected": 1.0,
+      "exact": 0.9475
+    },
+    "wrong_type": {
+      "n": 400,
+      "expected_code": "E102",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "bad_format": {
+      "n": 400,
+      "expected_code": "E103",
+      "detected": 1.0,
+      "exact": 0.4375
+    },
+    "below_min": {
+      "n": 400,
+      "expected_code": "E201",
+      "detected": 1.0,
+      "exact": 0.8975
+    },
+    "above_max": {
+      "n": 400,
+      "expected_code": "E202",
+      "detected": 1.0,
+      "exact": 0.955
+    },
+    "bad_enum": {
+      "n": 400,
+      "expected_code": "E203",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "incompatible": {
+      "n": 400,
+      "expected_code": "E301",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "market_mismatch": {
+      "n": 400,
+      "expected_code": "E302",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "power_overload": {
+      "n": 400,
+      "expected_code": "E303",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "old_firmware_feature": {
+      "n": 400,
+      "expected_code": "E304",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "recalled_firmware": {
+      "n": 400,
+      "expected_code": "E305",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "unknown_field": {
+      "n": 400,
+      "expected_code": "W401",
+      "detected": 1.0,
+      "exact": 1.0
+    },
+    "broken_json": {
+      "n": 400,
+      "expected_code": "E001",
+      "detected": 1.0,
+      "exact": 1.0
+    }
+  },
+  "clean_configs": 400,
+  "false_alarm_rate": 0.0,
+  "detection_rate": 1.0,
+  "exact_rate": 0.9413461538461538,
+  "ms_median": 0.078,
+  "ms_p95": 0.157
+}
