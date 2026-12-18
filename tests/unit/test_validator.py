@@ -1,3 +1,4 @@
+from pathlib import Path
 from unittest import mock
 
 import pytest
@@ -88,7 +89,7 @@ def test_validate_file_on_broken_json_reports_e001(validator, samples_dir):
 
 def test_validate_paths_expands_directories_in_a_stable_order(validator, samples_dir):
     reports = validator.validate_paths([samples_dir / "valid"])
-    names = [r.source.rsplit("/", 1)[-1] for r in reports]
+    names = [Path(r.source).name for r in reports]
     assert names == sorted(names) and len(names) == 6
 
 

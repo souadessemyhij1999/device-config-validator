@@ -11,18 +11,19 @@ def test_loads_a_valid_json_object(tmp_path):
     assert issues == []
 
 
-@pytest.mark.parametrize("text,line,col", [
-    ('{"a": 1,}', 1, 8),                        # trailing comma: points at the comma itself
-    ('{\n  "a": 1\n  "b": 2\n}', 3, 3),          # missing comma on line 3
-    ('{"a": tru}', 1, 7),                        # bad literal
+@pytest.mark.parametrize("text,line,cols", [
+    # trailing comma: Python 3.13+ points at the comma itself, older versions at the brace after it
+    ('{"a": 1,}', 1, {8, 9}),
+    ('{\n  "a": 1\n  "b": 2\n}', 3, {3}),          # missing comma on line 3
+    ('{"a": tru}', 1, {7}),                        # bad literal
 ])
-def test_invalid_json_reports_line_and_column(tmp_path, text, line, col):
+def test_invalid_json_reports_line_and_column(tmp_path, text, line, cols):
     f = tmp_path / "bad.json"
     f.write_text(text, encoding="utf-8")
     data, issues = load_config(f)
     assert data is None
     assert [i.code for i in issues] == ["E001"]
-    assert f"line {line}, column {col}" in issues[0].message
+    assert any(f"line {line}, column {c}" in issues[0].message for c in cols)
 
 
 @pytest.mark.parametrize("text", ["[1, 2]", '"just a string"', "42", "null"])
