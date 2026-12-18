@@ -1,0 +1,220 @@
+module,index,line,operator,change,status,seconds
+devcheck/checks/fields.py,0,15,cmp,== -> !=,killed,0.38
+devcheck/checks/fields.py,1,17,cmp,== -> !=,killed,0.38
+devcheck/checks/fields.py,2,18,boolop,and -> or,killed,0.57
+devcheck/checks/fields.py,3,18,not,not x -> x,killed,0.35
+devcheck/checks/fields.py,4,19,cmp,== -> !=,killed,0.37
+devcheck/checks/fields.py,5,20,boolop,and -> or,killed,0.55
+devcheck/checks/fields.py,6,20,not,not x -> x,killed,0.36
+devcheck/checks/fields.py,7,21,cmp,== -> !=,killed,0.37
+devcheck/checks/fields.py,8,33,boolop,or -> and,killed,0.6
+devcheck/checks/fields.py,9,33,cmp,is -> is not,killed,0.36
+devcheck/checks/fields.py,10,33,boolop,and -> or,killed,0.35
+devcheck/checks/fields.py,11,33,cmp,is not -> is,killed,0.62
+devcheck/checks/fields.py,12,33,not,not x -> x,killed,0.34
+devcheck/checks/fields.py,13,44,boolop,or -> and,killed,0.57
+devcheck/checks/fields.py,14,44,cmp,is -> is not,killed,0.41
+devcheck/checks/fields.py,15,44,boolop,and -> or,killed,0.36
+devcheck/checks/fields.py,16,44,cmp,is not -> is,killed,0.61
+devcheck/checks/fields.py,17,50,boolop,and -> or,killed,0.61
+devcheck/checks/fields.py,18,58,not,not x -> x,killed,0.34
+devcheck/checks/fields.py,19,63,boolop,and -> or,killed,0.37
+devcheck/checks/fields.py,20,63,cmp,is not -> is,killed,0.37
+devcheck/checks/fields.py,21,63,cmp,< -> <=,killed,0.39
+devcheck/checks/fields.py,22,66,boolop,and -> or,killed,0.36
+devcheck/checks/fields.py,23,66,cmp,is not -> is,killed,0.37
+devcheck/checks/fields.py,24,66,cmp,> -> >=,killed,0.36
+devcheck/checks/fields.py,25,69,boolop,and -> or,killed,0.36
+devcheck/checks/fields.py,26,69,cmp,is not -> is,killed,0.36
+devcheck/checks/fields.py,27,69,cmp,not in -> in,killed,0.34
+devcheck/checks/fields.py,28,72,number,1 -> 2,survived,0.7
+devcheck/checks/fields.py,29,72,number,0.6 -> 0.66,survived,0.71
+devcheck/checks/fields.py,30,74,binop,+ -> -,killed,0.36
+devcheck/checks/fields.py,31,76,boolop,and -> or,killed,0.38
+devcheck/checks/fields.py,32,76,cmp,is not -> is,killed,0.35
+devcheck/checks/fields.py,33,76,not,not x -> x,killed,0.35
+devcheck/checks/fields.py,34,87,cmp,is -> is not,killed,0.33
+devcheck/checks/fields.py,35,94,boolop,or -> and,killed,0.57
+devcheck/checks/fields.py,36,94,cmp,in -> not in,killed,0.54
+devcheck/checks/fields.py,37,94,cmp,in -> not in,killed,0.51
+devcheck/checks/fields.py,38,96,binop,+ -> -,killed,0.36
+devcheck/checks/fields.py,39,98,number,1 -> 2,survived,0.65
+devcheck/checks/fields.py,40,98,number,0.75 -> 0.825,survived,0.67
+devcheck/checks/fields.py,41,105,boolop,or -> and,killed,0.63
+devcheck/checks/fields.py,42,105,cmp,is not -> is,killed,0.65
+devcheck/checks/fields.py,43,105,cmp,is not -> is,killed,0.63
+devcheck/checks/fields.py,44,109,cmp,is not -> is,killed,0.6
+devcheck/checks/fields.py,45,110,cmp,is not -> is,killed,0.61
+devcheck/checks/fields.py,46,119,cmp,is -> is not,killed,0.56
+devcheck/checks/fields.py,47,133,boolop,and -> or,killed,0.61
+devcheck/checks/fields.py,48,133,cmp,in -> not in,killed,0.59
+devcheck/checks/fields.py,49,135,boolop,and -> or,killed,0.63
+devcheck/checks/fields.py,50,135,cmp,== -> !=,killed,0.51
+devcheck/checks/fields.py,51,137,boolop,and -> or,killed,0.66
+devcheck/checks/fields.py,52,137,cmp,== -> !=,killed,0.62
+devcheck/checks/crossfield.py,0,23,cmp,== -> !=,killed,0.38
+devcheck/checks/crossfield.py,1,24,cmp,!= -> ==,killed,0.51
+devcheck/checks/crossfield.py,2,25,cmp,in -> not in,killed,0.36
+devcheck/checks/crossfield.py,3,26,cmp,not in -> in,killed,0.51
+devcheck/checks/crossfield.py,4,27,cmp,> -> >=,killed,0.51
+devcheck/checks/crossfield.py,5,28,cmp,>= -> >,killed,0.52
+devcheck/checks/crossfield.py,6,29,cmp,< -> <=,killed,0.59
+devcheck/checks/crossfield.py,7,30,cmp,<= -> <,killed,0.51
+devcheck/checks/crossfield.py,8,31,bool,True -> False,killed,0.51
+devcheck/checks/crossfield.py,9,38,cmp,is -> is not,killed,0.38
+devcheck/checks/crossfield.py,10,39,bool,False -> True,killed,0.35
+devcheck/checks/crossfield.py,11,41,cmp,not in -> in,killed,0.36
+devcheck/checks/crossfield.py,12,44,not,not x -> x,killed,0.35
+devcheck/checks/crossfield.py,13,45,bool,False -> True,killed,0.36
+devcheck/checks/crossfield.py,14,47,bool,False -> True,killed,0.53
+devcheck/checks/crossfield.py,15,48,bool,True -> False,killed,0.36
+devcheck/checks/crossfield.py,16,54,cmp,== -> !=,killed,0.36
+devcheck/checks/crossfield.py,17,55,boolop,and -> or,killed,0.35
+devcheck/checks/crossfield.py,18,55,cmp,is -> is not,killed,0.35
+devcheck/checks/crossfield.py,19,57,cmp,== -> !=,killed,0.37
+devcheck/checks/crossfield.py,20,58,boolop,and -> or,killed,0.52
+devcheck/checks/crossfield.py,21,58,cmp,is not -> is,killed,0.53
+devcheck/checks/crossfield.py,22,60,cmp,== -> !=,killed,0.36
+devcheck/checks/crossfield.py,23,61,boolop,or -> and,killed,0.36
+devcheck/checks/crossfield.py,24,61,cmp,is -> is not,killed,0.34
+devcheck/checks/crossfield.py,25,61,cmp,!= -> ==,killed,0.35
+devcheck/checks/crossfield.py,26,62,binop,+ -> -,killed,0.36
+devcheck/checks/crossfield.py,27,62,cmp,is -> is not,killed,0.59
+devcheck/checks/crossfield.py,28,63,cmp,== -> !=,killed,0.35
+devcheck/checks/crossfield.py,29,64,boolop,or -> and,killed,0.52
+devcheck/checks/crossfield.py,30,64,cmp,is -> is not,killed,0.58
+devcheck/checks/crossfield.py,31,64,cmp,not in -> in,killed,0.52
+devcheck/checks/crossfield.py,32,66,cmp,== -> !=,killed,0.36
+devcheck/checks/crossfield.py,33,67,boolop,and -> or,killed,0.34
+devcheck/checks/crossfield.py,34,67,cmp,is not -> is,killed,0.49
+devcheck/checks/crossfield.py,35,67,cmp,== -> !=,killed,0.35
+devcheck/checks/crossfield.py,36,69,cmp,== -> !=,killed,0.37
+devcheck/checks/crossfield.py,37,70,boolop,and -> or,killed,0.53
+devcheck/checks/crossfield.py,38,70,cmp,is not -> is,killed,0.55
+devcheck/checks/crossfield.py,39,70,cmp,in -> not in,killed,0.52
+devcheck/checks/crossfield.py,40,72,cmp,== -> !=,killed,0.36
+devcheck/checks/crossfield.py,41,73,boolop,and -> or,killed,0.34
+devcheck/checks/crossfield.py,42,73,cmp,is not -> is,killed,0.5
+devcheck/checks/crossfield.py,43,73,cmp,< -> <=,killed,0.34
+devcheck/checks/crossfield.py,44,75,cmp,== -> !=,killed,0.35
+devcheck/checks/crossfield.py,45,76,boolop,and -> or,killed,0.34
+devcheck/checks/crossfield.py,46,76,cmp,is not -> is,killed,0.37
+devcheck/checks/crossfield.py,47,76,cmp,> -> >=,killed,0.35
+devcheck/checks/crossfield.py,48,90,not,not x -> x,killed,0.34
+devcheck/checks/crossfield.py,49,96,boolop,and -> or,killed,0.36
+devcheck/checks/crossfield.py,50,96,cmp,is not -> is,killed,0.36
+devcheck/checks/crossfield.py,51,96,cmp,is -> is not,killed,0.36
+devcheck/checks/crossfield.py,52,98,boolop,and -> or,killed,0.36
+devcheck/checks/crossfield.py,53,98,cmp,is -> is not,killed,0.36
+devcheck/checks/crossfield.py,54,98,cmp,is not -> is,killed,0.69
+devcheck/checks/crossfield.py,55,104,cmp,in -> not in,killed,0.37
+devcheck/checks/crossfield.py,56,112,cmp,in -> not in,killed,0.71
+devcheck/checks/crossfield.py,57,118,boolop,or -> and,killed,0.54
+devcheck/checks/crossfield.py,58,118,cmp,is -> is not,killed,0.36
+devcheck/checks/crossfield.py,59,118,cmp,is -> is not,killed,0.38
+devcheck/checks/crossfield.py,60,120,cmp,not in -> in,killed,0.36
+devcheck/checks/system.py,0,19,number,220 -> 221,killed,0.6
+devcheck/checks/system.py,1,19,number,240 -> 241,survived,0.69
+devcheck/checks/system.py,2,19,number,50 -> 51,killed,0.35
+devcheck/checks/system.py,3,19,number,220 -> 221,killed,0.56
+devcheck/checks/system.py,4,19,number,240 -> 241,survived,0.63
+devcheck/checks/system.py,5,19,number,50 -> 51,killed,0.34
+devcheck/checks/system.py,6,19,number,220 -> 221,killed,0.56
+devcheck/checks/system.py,7,19,number,240 -> 241,survived,0.65
+devcheck/checks/system.py,8,19,number,50 -> 51,killed,0.34
+devcheck/checks/system.py,9,19,number,110 -> 111,killed,0.59
+devcheck/checks/system.py,10,19,number,127 -> 128,killed,0.58
+devcheck/checks/system.py,11,19,number,60 -> 61,killed,0.35
+devcheck/checks/system.py,12,25,cmp,not in -> in,killed,0.37
+devcheck/checks/system.py,13,30,boolop,and -> or,killed,0.36
+devcheck/checks/system.py,14,30,cmp,is not -> is,killed,0.49
+devcheck/checks/system.py,15,30,not,not x -> x,killed,0.35
+devcheck/checks/system.py,16,30,cmp,<= -> <,killed,0.6
+devcheck/checks/system.py,17,30,cmp,<= -> <,killed,0.35
+devcheck/checks/system.py,18,35,boolop,and -> or,killed,0.34
+devcheck/checks/system.py,19,35,cmp,is not -> is,killed,0.49
+devcheck/checks/system.py,20,35,cmp,!= -> ==,killed,0.35
+devcheck/checks/system.py,21,46,cmp,in -> not in,killed,0.36
+devcheck/checks/system.py,22,48,binop,* -> /,killed,0.35
+devcheck/checks/system.py,23,49,number,0 -> 1,killed,0.61
+devcheck/checks/system.py,24,50,binop,+ -> -,killed,0.4
+devcheck/checks/system.py,25,51,cmp,<= -> <,killed,0.36
+devcheck/checks/system.py,26,56,binop,- -> +,killed,0.61
+devcheck/checks/system.py,27,61,cmp,is -> is not,killed,0.37
+devcheck/checks/system.py,28,65,boolop,and -> or,killed,0.35
+devcheck/checks/system.py,29,65,cmp,is -> is not,killed,0.35
+devcheck/checks/system.py,30,65,bool,True -> False,killed,0.35
+devcheck/checks/system.py,31,65,cmp,< -> <=,killed,0.58
+devcheck/checks/system.py,32,73,cmp,is -> is not,killed,0.37
+devcheck/checks/system.py,33,78,boolop,or -> and,killed,0.48
+devcheck/checks/system.py,34,78,cmp,is -> is not,killed,0.37
+devcheck/checks/system.py,35,78,cmp,is -> is not,killed,0.38
+devcheck/checks/system.py,36,85,cmp,is -> is not,killed,0.37
+devcheck/checks/system.py,37,88,cmp,in -> not in,killed,0.34
+devcheck/checks/system.py,38,91,cmp,< -> <=,killed,0.59
+devcheck/firmware.py,0,20,not,not x -> x,killed,0.36
+devcheck/firmware.py,1,26,bool,True -> False,killed,0.6
+devcheck/firmware.py,2,51,cmp,is -> is not,killed,0.38
+devcheck/firmware.py,3,61,cmp,is -> is not,killed,0.38
+devcheck/loader.py,0,23,not,not x -> x,killed,0.34
+devcheck/paths.py,0,13,bool,False -> True,killed,0.65
+devcheck/paths.py,1,22,boolop,or -> and,killed,0.36
+devcheck/paths.py,2,22,not,not x -> x,killed,0.35
+devcheck/paths.py,3,22,cmp,not in -> in,killed,0.36
+devcheck/paths.py,4,33,binop,+ -> -,killed,0.35
+devcheck/paths.py,5,45,not,not x -> x,killed,0.58
+devcheck/paths.py,6,48,cmp,is -> is not,killed,0.52
+devcheck/issues.py,0,13,bool,True -> False,killed,0.62
+devcheck/issues.py,1,35,cmp,is -> is not,killed,0.36
+devcheck/issues.py,2,39,cmp,is -> is not,killed,0.35
+devcheck/issues.py,3,43,not,not x -> x,killed,0.35
+devcheck/issues.py,4,45,bool,False -> True,killed,0.58
+devcheck/issues.py,5,46,boolop,and -> or,killed,0.36
+devcheck/issues.py,6,46,not,not x -> x,killed,0.35
+devcheck/issues.py,7,46,boolop,and -> or,killed,0.34
+devcheck/issues.py,8,49,cmp,is not -> is,killed,0.56
+devcheck/validator.py,0,19,cmp,is -> is not,killed,0.36
+devcheck/validator.py,1,24,not,not x -> x,killed,0.34
+devcheck/validator.py,2,27,boolop,and -> or,killed,0.6
+devcheck/validator.py,3,27,cmp,is -> is not,killed,0.59
+devcheck/validator.py,4,27,cmp,not in -> in,killed,0.61
+devcheck/validator.py,5,47,cmp,is -> is not,killed,0.34
+devcheck/locate.py,0,11,number,1 -> 2,killed,0.57
+devcheck/locate.py,1,11,number,0 -> 1,killed,0.56
+devcheck/locate.py,2,12,cmp,< -> <=,killed,0.36
+devcheck/locate.py,3,14,cmp,== -> !=,killed,0.56
+devcheck/locate.py,4,15,number,1 -> 2,killed,0.57
+devcheck/locate.py,5,16,cmp,== -> !=,killed,0.55
+devcheck/locate.py,6,17,binop,+ -> -,killed,0.57
+devcheck/locate.py,7,17,number,1 -> 2,killed,0.57
+devcheck/locate.py,8,18,boolop,and -> or,killed,0.36
+devcheck/locate.py,9,18,cmp,< -> <=,killed,0.59
+devcheck/locate.py,10,18,cmp,!= -> ==,killed,0.55
+devcheck/locate.py,11,19,boolop,and -> or,killed,0.56
+devcheck/locate.py,12,19,cmp,== -> !=,killed,0.57
+devcheck/locate.py,13,19,cmp,< -> <=,killed,0.6
+devcheck/locate.py,14,19,binop,+ -> -,killed,0.59
+devcheck/locate.py,15,19,number,1 -> 2,survived,0.63
+devcheck/locate.py,16,20,binop,+ -> -,killed,0.59
+devcheck/locate.py,17,20,number,1 -> 2,killed,0.62
+devcheck/locate.py,18,21,number,2 -> 3,killed,0.61
+devcheck/locate.py,19,24,number,1 -> 2,killed,0.58
+devcheck/locate.py,20,26,binop,+ -> -,killed,0.58
+devcheck/locate.py,21,26,number,1 -> 2,killed,0.55
+devcheck/locate.py,22,27,boolop,and -> or,killed,0.35
+devcheck/locate.py,23,27,cmp,< -> <=,killed,0.59
+devcheck/locate.py,24,27,cmp,in -> not in,killed,0.58
+devcheck/locate.py,25,28,number,1 -> 2,killed,0.63
+devcheck/locate.py,26,29,boolop,and -> or,killed,0.61
+devcheck/locate.py,27,29,cmp,< -> <=,killed,0.65
+devcheck/locate.py,28,29,cmp,== -> !=,killed,0.59
+devcheck/locate.py,29,30,binop,+ -> -,killed,0.36
+devcheck/locate.py,30,30,number,1 -> 2,killed,0.57
+devcheck/locate.py,31,30,cmp,is not -> is,killed,0.59
+devcheck/locate.py,32,35,cmp,in -> not in,killed,0.57
+devcheck/locate.py,33,38,cmp,in -> not in,killed,0.57
+devcheck/locate.py,34,41,cmp,== -> !=,killed,0.59
+devcheck/locate.py,35,43,number,1 -> 2,killed,0.58
+devcheck/locate.py,36,48,cmp,is -> is not,killed,0.59
+devcheck/locate.py,37,52,cmp,in -> not in,killed,0.35
+devcheck/locate.py,38,55,number,1 -> 2,killed,0.56

@@ -29,7 +29,7 @@
       "n": 400,
       "expected_code": "E202",
       "detected": 1.0,
-      "exact": 0.99
+      "exact": 1.0
     },
     "bad_enum": {
       "n": 400,
@@ -83,7 +83,7 @@
   "clean_configs": 400,
   "false_alarm_rate": 0.0,
   "detection_rate": 1.0,
-  "exact_rate": 0.9992307692307693,
-  "ms_median": 0.088,
-  "ms_p95": 0.173
+  "exact_rate": 1.0,
+  "ms_median": 0.094,
+  "ms_p95": 0.235
 }

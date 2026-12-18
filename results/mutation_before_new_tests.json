@@ -1,0 +1,516 @@
+{
+  "total": {
+    "mutants": 219,
+    "killed": 168,
+    "score": 0.7671
+  },
+  "per_module": {
+    "devcheck/checks/fields.py": {
+      "mutants": 53,
+      "killed": 36,
+      "score": 0.6792
+    },
+    "devcheck/checks/crossfield.py": {
+      "mutants": 61,
+      "killed": 58,
+      "score": 0.9508
+    },
+    "devcheck/checks/system.py": {
+      "mutants": 39,
+      "killed": 26,
+      "score": 0.6667
+    },
+    "devcheck/firmware.py": {
+      "mutants": 4,
+      "killed": 3,
+      "score": 0.75
+    },
+    "devcheck/loader.py": {
+      "mutants": 1,
+      "killed": 1,
+      "score": 1.0
+    },
+    "devcheck/paths.py": {
+      "mutants": 7,
+      "killed": 6,
+      "score": 0.8571
+    },
+    "devcheck/issues.py": {
+      "mutants": 9,
+      "killed": 7,
+      "score": 0.7778
+    },
+    "devcheck/validator.py": {
+      "mutants": 6,
+      "killed": 3,
+      "score": 0.5
+    },
+    "devcheck/locate.py": {
+      "mutants": 39,
+      "killed": 28,
+      "score": 0.7179
+    }
+  },
+  "minutes": 1.0,
+  "survivors": [
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 8,
+      "line": 33,
+      "operator": "boolop",
+      "change": "or -> and",
+      "status": "survived",
+      "seconds": 0.7
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 11,
+      "line": 33,
+      "operator": "cmp",
+      "change": "is not -> is",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 17,
+      "line": 50,
+      "operator": "boolop",
+      "change": "and -> or",
+      "status": "survived",
+      "seconds": 0.76
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 28,
+      "line": 72,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.66
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 29,
+      "line": 72,
+      "operator": "number",
+      "change": "0.6 -> 0.66",
+      "status": "survived",
+      "seconds": 0.69
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 39,
+      "line": 98,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.74
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 40,
+      "line": 98,
+      "operator": "number",
+      "change": "0.75 -> 0.825",
+      "status": "survived",
+      "seconds": 0.83
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 41,
+      "line": 105,
+      "operator": "boolop",
+      "change": "or -> and",
+      "status": "survived",
+      "seconds": 0.85
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 42,
+      "line": 105,
+      "operator": "cmp",
+      "change": "is not -> is",
+      "status": "survived",
+      "seconds": 0.88
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 43,
+      "line": 105,
+      "operator": "cmp",
+      "change": "is not -> is",
+      "status": "survived",
+      "seconds": 0.84
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 44,
+      "line": 109,
+      "operator": "cmp",
+      "change": "is not -> is",
+      "status": "survived",
+      "seconds": 0.65
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 45,
+      "line": 110,
+      "operator": "cmp",
+      "change": "is not -> is",
+      "status": "survived",
+      "seconds": 0.76
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 47,
+      "line": 133,
+      "operator": "boolop",
+      "change": "and -> or",
+      "status": "survived",
+      "seconds": 0.78
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 48,
+      "line": 133,
+      "operator": "cmp",
+      "change": "in -> not in",
+      "status": "survived",
+      "seconds": 0.79
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 49,
+      "line": 135,
+      "operator": "boolop",
+      "change": "and -> or",
+      "status": "survived",
+      "seconds": 0.68
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 51,
+      "line": 137,
+      "operator": "boolop",
+      "change": "and -> or",
+      "status": "survived",
+      "seconds": 0.7
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 52,
+      "line": 137,
+      "operator": "cmp",
+      "change": "== -> !=",
+      "status": "survived",
+      "seconds": 0.66
+    },
+    {
+      "module": "devcheck/checks/crossfield.py",
+      "index": 6,
+      "line": 29,
+      "operator": "cmp",
+      "change": "< -> <=",
+      "status": "survived",
+      "seconds": 0.72
+    },
+    {
+      "module": "devcheck/checks/crossfield.py",
+      "index": 27,
+      "line": 62,
+      "operator": "cmp",
+      "change": "is -> is not",
+      "status": "survived",
+      "seconds": 0.68
+    },
+    {
+      "module": "devcheck/checks/crossfield.py",
+      "index": 30,
+      "line": 64,
+      "operator": "cmp",
+      "change": "is -> is not",
+      "status": "survived",
+      "seconds": 0.78
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 0,
+      "line": 19,
+      "operator": "number",
+      "change": "220 -> 221",
+      "status": "survived",
+      "seconds": 0.69
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 1,
+      "line": 19,
+      "operator": "number",
+      "change": "240 -> 241",
+      "status": "survived",
+      "seconds": 0.66
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 3,
+      "line": 19,
+      "operator": "number",
+      "change": "220 -> 221",
+      "status": "survived",
+      "seconds": 0.68
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 4,
+      "line": 19,
+      "operator": "number",
+      "change": "240 -> 241",
+      "status": "survived",
+      "seconds": 0.68
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 6,
+      "line": 19,
+      "operator": "number",
+      "change": "220 -> 221",
+      "status": "survived",
+      "seconds": 0.73
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 7,
+      "line": 19,
+      "operator": "number",
+      "change": "240 -> 241",
+      "status": "survived",
+      "seconds": 0.72
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 9,
+      "line": 19,
+      "operator": "number",
+      "change": "110 -> 111",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 10,
+      "line": 19,
+      "operator": "number",
+      "change": "127 -> 128",
+      "status": "survived",
+      "seconds": 0.63
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 16,
+      "line": 30,
+      "operator": "cmp",
+      "change": "<= -> <",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 23,
+      "line": 49,
+      "operator": "number",
+      "change": "0 -> 1",
+      "status": "survived",
+      "seconds": 0.66
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 26,
+      "line": 56,
+      "operator": "binop",
+      "change": "- -> +",
+      "status": "survived",
+      "seconds": 0.65
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 31,
+      "line": 65,
+      "operator": "cmp",
+      "change": "< -> <=",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 38,
+      "line": 91,
+      "operator": "cmp",
+      "change": "< -> <=",
+      "status": "survived",
+      "seconds": 0.68
+    },
+    {
+      "module": "devcheck/firmware.py",
+      "index": 1,
+      "line": 26,
+      "operator": "bool",
+      "change": "True -> False",
+      "status": "survived",
+      "seconds": 0.68
+    },
+    {
+      "module": "devcheck/paths.py",
+      "index": 0,
+      "line": 13,
+      "operator": "bool",
+      "change": "False -> True",
+      "status": "survived",
+      "seconds": 0.73
+    },
+    {
+      "module": "devcheck/issues.py",
+      "index": 0,
+      "line": 13,
+      "operator": "bool",
+      "change": "True -> False",
+      "status": "survived",
+      "seconds": 0.72
+    },
+    {
+      "module": "devcheck/issues.py",
+      "index": 4,
+      "line": 45,
+      "operator": "bool",
+      "change": "False -> True",
+      "status": "survived",
+      "seconds": 0.68
+    },
+    {
+      "module": "devcheck/validator.py",
+      "index": 2,
+      "line": 27,
+      "operator": "boolop",
+      "change": "and -> or",
+      "status": "survived",
+      "seconds": 0.64
+    },
+    {
+      "module": "devcheck/validator.py",
+      "index": 3,
+      "line": 27,
+      "operator": "cmp",
+      "change": "is -> is not",
+      "status": "survived",
+      "seconds": 0.65
+    },
+    {
+      "module": "devcheck/validator.py",
+      "index": 4,
+      "line": 27,
+      "operator": "cmp",
+      "change": "not in -> in",
+      "status": "survived",
+      "seconds": 0.63
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 9,
+      "line": 18,
+      "operator": "cmp",
+      "change": "< -> <=",
+      "status": "survived",
+      "seconds": 0.7
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 13,
+      "line": 19,
+      "operator": "cmp",
+      "change": "< -> <=",
+      "status": "survived",
+      "seconds": 0.64
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 14,
+      "line": 19,
+      "operator": "binop",
+      "change": "+ -> -",
+      "status": "survived",
+      "seconds": 0.69
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 15,
+      "line": 19,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.69
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 16,
+      "line": 20,
+      "operator": "binop",
+      "change": "+ -> -",
+      "status": "survived",
+      "seconds": 0.73
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 17,
+      "line": 20,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.73
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 18,
+      "line": 21,
+      "operator": "number",
+      "change": "2 -> 3",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 23,
+      "line": 27,
+      "operator": "cmp",
+      "change": "< -> <=",
+      "status": "survived",
+      "seconds": 0.71
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 25,
+      "line": 28,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 26,
+      "line": 29,
+      "operator": "boolop",
+      "change": "and -> or",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 27,
+      "line": 29,
+      "operator": "cmp",
+      "change": "< -> <=",
+      "status": "survived",
+      "seconds": 0.64
+    }
+  ]
+}

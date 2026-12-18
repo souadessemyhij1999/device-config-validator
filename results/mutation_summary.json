@@ -1,0 +1,129 @@
+{
+  "total": {
+    "mutants": 219,
+    "killed": 211,
+    "score": 0.9635
+  },
+  "per_module": {
+    "devcheck/checks/fields.py": {
+      "mutants": 53,
+      "killed": 49,
+      "score": 0.9245
+    },
+    "devcheck/checks/crossfield.py": {
+      "mutants": 61,
+      "killed": 61,
+      "score": 1.0
+    },
+    "devcheck/checks/system.py": {
+      "mutants": 39,
+      "killed": 36,
+      "score": 0.9231
+    },
+    "devcheck/firmware.py": {
+      "mutants": 4,
+      "killed": 4,
+      "score": 1.0
+    },
+    "devcheck/loader.py": {
+      "mutants": 1,
+      "killed": 1,
+      "score": 1.0
+    },
+    "devcheck/paths.py": {
+      "mutants": 7,
+      "killed": 7,
+      "score": 1.0
+    },
+    "devcheck/issues.py": {
+      "mutants": 9,
+      "killed": 9,
+      "score": 1.0
+    },
+    "devcheck/validator.py": {
+      "mutants": 6,
+      "killed": 6,
+      "score": 1.0
+    },
+    "devcheck/locate.py": {
+      "mutants": 39,
+      "killed": 38,
+      "score": 0.9744
+    }
+  },
+  "minutes": 0.9,
+  "survivors": [
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 28,
+      "line": 72,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.7
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 29,
+      "line": 72,
+      "operator": "number",
+      "change": "0.6 -> 0.66",
+      "status": "survived",
+      "seconds": 0.71
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 39,
+      "line": 98,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.65
+    },
+    {
+      "module": "devcheck/checks/fields.py",
+      "index": 40,
+      "line": 98,
+      "operator": "number",
+      "change": "0.75 -> 0.825",
+      "status": "survived",
+      "seconds": 0.67
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 1,
+      "line": 19,
+      "operator": "number",
+      "change": "240 -> 241",
+      "status": "survived",
+      "seconds": 0.69
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 4,
+      "line": 19,
+      "operator": "number",
+      "change": "240 -> 241",
+      "status": "survived",
+      "seconds": 0.63
+    },
+    {
+      "module": "devcheck/checks/system.py",
+      "index": 7,
+      "line": 19,
+      "operator": "number",
+      "change": "240 -> 241",
+      "status": "survived",
+      "seconds": 0.65
+    },
+    {
+      "module": "devcheck/locate.py",
+      "index": 15,
+      "line": 19,
+      "operator": "number",
+      "change": "1 -> 2",
+      "status": "survived",
+      "seconds": 0.63
+    }
+  ]
+}
