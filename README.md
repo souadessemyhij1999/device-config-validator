@@ -5,7 +5,7 @@
 
 [![ci](https://github.com/souadessemyhij1999/device-config-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/souadessemyhij1999/device-config-validator/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%20to%203.13-3776ab)
-![tests](https://img.shields.io/badge/tests-306%20passing-0aac23)
+![tests](https://img.shields.io/badge/tests-307%20passing-0aac23)
 ![coverage](https://img.shields.io/badge/branch%20coverage-99%25-0aac23)
 ![mutation score](https://img.shields.io/badge/mutation%20score-96%25-257de0)
 ![dependencies](https://img.shields.io/badge/runtime%20dependencies-none-666666)
@@ -136,7 +136,7 @@ expectations were wrong along
 the way, and I kept those corrections in the history rather than hiding them: Python 3.13 reports a trailing
 comma at the comma itself (column 8), older versions one column later, so the test now accepts both.
 
-The test suite has 266 unit tests and 40 integration tests. They use the pytest features the brief asks for:
+The test suite has 267 unit tests and 40 integration tests. They use the pytest features the brief asks for:
 
 - **fixtures**: `valid_config("oven_fr_steam", **{"mode.name": "fan"})` returns a fresh copy of a sample with
   changes, `tmp_path` for files
@@ -171,7 +171,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 
-python -m pytest                   # 306 tests, under a second
+python -m pytest                   # 307 tests, under a second
 python -m pytest --cov             # with branch coverage
 ```
 
@@ -228,7 +228,7 @@ Line coverage says which lines ran, not whether anything checked what they did, 
 
 | | |
 |---|---|
-| tests | 306 passing (266 unit, 40 integration), under 0.5 s |
+| tests | 307 passing (267 unit, 40 integration), under 0.5 s |
 | branch coverage | 99% |
 | mutation score | **96.4%** (211 of 219 mutants killed), up from 76.7% |
 | fault detection | **100%** of 5,200 injected faults, right code on the right field |
@@ -325,7 +325,7 @@ src/devcheck/
   validator.py        runs the checks and builds a Report
   cli.py              devcheck validate | report | rules | explain
 samples/              valid, invalid and warning example configs
-tests/unit/           266 tests
+tests/unit/           267 tests
 tests/integration/    40 tests: golden samples and the CLI
 tests/golden/         the codes every sample must produce
 scripts/              fault injection, mutation testing, history replay, figures, demo GIF
