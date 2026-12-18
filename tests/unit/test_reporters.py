@@ -100,3 +100,17 @@ def test_html_counts_are_singular_or_plural():
     one = Report("a.json", "oven", [Issue("E101", Severity.ERROR, "model", "missing", hint="x")])
     out = render([one, BAD], "html")
     assert "1 error<" in out and "1 errors" not in out and "1 warning<" in out
+
+
+def test_colour_does_not_shift_the_columns():
+    import re
+    plain = render([BAD], "text", color=False)
+    coloured = re.sub(r"\x1b\[[\d;]*m", "", render([BAD], "text", color=True))
+    assert coloured == plain
+
+
+def test_summary_counts_are_singular_or_plural():
+    one = Report("a.json", "oven", [Issue("E101", Severity.ERROR, "model", "missing"),
+                                    Issue("W401", Severity.WARNING, "x", "unknown")])
+    last = render([one], "text", color=False).strip().splitlines()[-1]
+    assert last.endswith("1 error, 1 warning")
