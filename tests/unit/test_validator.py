@@ -95,3 +95,24 @@ def test_validate_paths_expands_directories_in_a_stable_order(validator, samples
 def test_validate_paths_reports_a_missing_path(validator, tmp_path):
     (report,) = validator.validate_paths([tmp_path / "nowhere.json"])
     assert report.issues[0].code == "E003"
+
+
+@pytest.mark.parametrize("name,changes,expected", [
+    # 2000 rpm is above the machine's 1600 limit; the wool rule (max 800) would say the same thing again
+    ("washing_machine_us_wool", {"program.spin_rpm": 2000}, ["E202"]),
+    # a 3 kg drum is below the 5 kg minimum; the steam rule (drum >= 8) is about the same field
+    ("washing_machine_de", {"drum_capacity_kg": 3}, ["E201"]),
+    # salt_enabled is missing; 'hard water needs salt' must not also complain that it is not true
+    ("dishwasher_de", {"water.hardness_dh": 20, "water.salt_enabled": MISSING}, ["E101"]),
+    # a rating below the 250 deg C minimum is reported once, not again by the target <= rating comparison
+    ("oven_uk_pyrolysis", {"max_temperature_c": 200, "mode.name": "fan", "mode.target_temperature_c": 230,
+                           "door_lock": False}, ["E201"]),
+])
+def test_one_mistake_is_reported_once(validator, valid_config, name, changes, expected):
+    report = validator.validate(valid_config(name, **changes))
+    assert sorted(i.code for i in report.issues) == expected
+
+
+def test_rules_still_fire_when_the_field_itself_is_fine(validator, valid_config):
+    report = validator.validate(valid_config("washing_machine_us_wool", **{"program.spin_rpm": 1200}))
+    assert [i.code for i in report.issues] == ["E301"]

@@ -108,3 +108,10 @@ def test_system_checks_skip_inputs_that_already_failed_field_checks(catalog, pat
     # the field check reports these; system checks must neither crash nor add a second complaint
     issues = run_system_checks(set_path(GOOD, path, value), RULES, catalog)
     assert all(i.code not in {"E302", "E303", "E304", "E305"} for i in issues)
+
+
+def test_malformed_model_code_is_not_looked_up_in_the_catalog(catalog):
+    # 'wm-8a' is already an E103 (wrong format); asking the catalog would add a second, misleading W502
+    catalog.lookup.return_value = None
+    assert codes(set_path(GOOD, "model", "wm-8a"), catalog) == []
+    catalog.lookup.assert_not_called()
