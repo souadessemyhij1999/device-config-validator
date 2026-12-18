@@ -1,0 +1,37 @@
+{
+  "device_type": "oven",
+  "title": "Built-in oven",
+  "fields": {
+    "model":                    {"type": "string",  "required": true,  "pattern": "^OV-\\d{1,2}[A-Z]$", "description": "model code, e.g. OV-71P"},
+    "firmware":                 {"type": "string",  "required": true,  "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "market":                   {"type": "string",  "required": true,  "enum": ["DE", "FR", "UK", "US"]},
+    "electrical.voltage_v":     {"type": "number",  "required": true,  "min": 100, "max": 240, "unit": "V"},
+    "electrical.frequency_hz":  {"type": "integer", "required": true,  "enum": [50, 60], "unit": "Hz"},
+    "electrical.max_current_a": {"type": "number",  "required": true,  "min": 10, "max": 32, "unit": "A"},
+    "heater_power_w":           {"type": "number",  "required": true,  "min": 1000, "max": 3700, "unit": "W"},
+    "cavity_volume_l":          {"type": "integer", "required": true,  "min": 45, "max": 80, "unit": "l"},
+    "max_temperature_c":        {"type": "integer", "required": true,  "min": 250, "max": 300, "unit": "°C"},
+    "mode.name":                {"type": "string",  "required": true,  "enum": ["conventional", "fan", "grill", "steam_assist", "pyrolysis"]},
+    "mode.target_temperature_c":{"type": "integer", "required": true,  "min": 30, "max": 480, "unit": "°C"},
+    "door_lock":                {"type": "boolean", "required": true},
+    "features.steam":           {"type": "boolean", "required": false},
+    "features.water_tank_ml":   {"type": "integer", "required": false, "min": 0, "max": 1500, "unit": "ml"},
+    "features.meat_probe":      {"type": "boolean", "required": false}
+  },
+  "rules": [
+    {"id": "OV-R01", "when": {"mode.name": {"in": ["conventional", "fan", "grill", "steam_assist"]}},
+     "compare": ["mode.target_temperature_c", "<=", "max_temperature_c"],
+     "message": "the target temperature is above what this oven is rated for"},
+    {"id": "OV-R02", "when": {"mode.name": {"eq": "pyrolysis"}},
+     "then": {"door_lock": {"eq": true}, "features.steam": {"ne": true}, "mode.target_temperature_c": {"min": 450}},
+     "message": "pyrolytic cleaning runs at 450 °C or more with the door locked and steam off"},
+    {"id": "OV-R03", "when": {"mode.name": {"eq": "steam_assist"}},
+     "then": {"features.steam": {"eq": true}, "features.water_tank_ml": {"required": true, "min": 500}},
+     "message": "steam assist needs the steam feature and a water tank of at least 500 ml"},
+    {"id": "OV-R04", "when": {"features.steam": {"eq": true}},
+     "then": {"features.water_tank_ml": {"required": true}},
+     "message": "an oven with steam must state its water tank size"}
+  ],
+  "checks": ["market_electrical", "power_budget", "firmware_features", "firmware_catalog"],
+  "firmware_features": {"features.steam": "4.2.0", "features.meat_probe": "3.0.0"}
+}

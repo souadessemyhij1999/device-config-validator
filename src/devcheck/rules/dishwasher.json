@@ -1,0 +1,38 @@
+{
+  "device_type": "dishwasher",
+  "title": "Dishwasher",
+  "fields": {
+    "model":                    {"type": "string",  "required": true,  "pattern": "^DW-\\d{1,2}[A-Z]$", "description": "model code, e.g. DW-14S"},
+    "firmware":                 {"type": "string",  "required": true,  "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "market":                   {"type": "string",  "required": true,  "enum": ["DE", "FR", "UK", "US"]},
+    "electrical.voltage_v":     {"type": "number",  "required": true,  "min": 100, "max": 240, "unit": "V"},
+    "electrical.frequency_hz":  {"type": "integer", "required": true,  "enum": [50, 60], "unit": "Hz"},
+    "electrical.max_current_a": {"type": "number",  "required": true,  "min": 6, "max": 16, "unit": "A"},
+    "heater_power_w":           {"type": "number",  "required": true,  "min": 0, "max": 2400, "unit": "W"},
+    "place_settings":           {"type": "integer", "required": true,  "min": 6, "max": 16},
+    "program.name":             {"type": "string",  "required": true,  "enum": ["eco_50", "auto", "intensive_70", "quick_45", "glass_40"]},
+    "program.temperature_c":    {"type": "integer", "required": true,  "min": 35, "max": 75, "unit": "°C"},
+    "program.half_load":        {"type": "boolean", "required": false},
+    "water.hardness_dh":        {"type": "number",  "required": true,  "min": 0, "max": 50, "unit": "°dH"},
+    "water.salt_enabled":       {"type": "boolean", "required": true},
+    "water.rinse_aid_level":    {"type": "integer", "required": true,  "min": 0, "max": 6},
+    "features.auto_door_open":  {"type": "boolean", "required": false},
+    "features.delay_start_h":   {"type": "integer", "required": false, "min": 0, "max": 24, "unit": "h"}
+  },
+  "rules": [
+    {"id": "DW-R01", "when": {"program.name": {"eq": "intensive_70"}},
+     "then": {"program.temperature_c": {"min": 65}},
+     "message": "the intensive programme has to reach at least 65 °C"},
+    {"id": "DW-R02", "when": {"program.name": {"eq": "glass_40"}},
+     "then": {"program.temperature_c": {"max": 45}},
+     "message": "the glass programme must stay at or below 45 °C"},
+    {"id": "DW-R03", "when": {"water.hardness_dh": {"gt": 7}},
+     "then": {"water.salt_enabled": {"eq": true}},
+     "message": "above 7 °dH the water softener needs salt, or limescale builds up"},
+    {"id": "DW-R04", "when": {"program.name": {"eq": "quick_45"}},
+     "then": {"program.half_load": {"ne": true}},
+     "message": "half load is not offered with the quick programme"}
+  ],
+  "checks": ["market_electrical", "power_budget", "firmware_features", "firmware_catalog"],
+  "firmware_features": {"features.auto_door_open": "2.1.0"}
+}

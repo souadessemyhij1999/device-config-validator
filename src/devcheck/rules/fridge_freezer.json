@@ -1,0 +1,38 @@
+{
+  "device_type": "fridge_freezer",
+  "title": "Fridge-freezer",
+  "fields": {
+    "model":                    {"type": "string",  "required": true,  "pattern": "^FF-\\d{1,3}[A-Z]?$", "description": "model code, e.g. FF-186"},
+    "firmware":                 {"type": "string",  "required": true,  "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "market":                   {"type": "string",  "required": true,  "enum": ["DE", "FR", "UK", "US"]},
+    "electrical.voltage_v":     {"type": "number",  "required": true,  "min": 100, "max": 240, "unit": "V"},
+    "electrical.frequency_hz":  {"type": "integer", "required": true,  "enum": [50, 60], "unit": "Hz"},
+    "electrical.max_current_a": {"type": "number",  "required": true,  "min": 2, "max": 16, "unit": "A"},
+    "heater_power_w":           {"type": "number",  "required": true,  "min": 0, "max": 400, "unit": "W", "description": "defrost heater"},
+    "energy_class":             {"type": "string",  "required": true,  "enum": ["A", "B", "C", "D", "E", "F", "G"]},
+    "compartments.fridge_c":    {"type": "number",  "required": true,  "min": 2, "max": 8, "unit": "°C"},
+    "compartments.freezer_c":   {"type": "number",  "required": true,  "min": -24, "max": -16, "unit": "°C"},
+    "features.super_cool":      {"type": "boolean", "required": false},
+    "features.super_freeze":    {"type": "boolean", "required": false},
+    "features.vacation_mode":   {"type": "boolean", "required": false},
+    "features.ice_maker":       {"type": "boolean", "required": false},
+    "features.water_connection":{"type": "boolean", "required": false},
+    "door_alarm_s":             {"type": "integer", "required": false, "min": 30, "max": 300, "unit": "s"}
+  },
+  "rules": [
+    {"id": "FF-R01", "when": {"features.ice_maker": {"eq": true}},
+     "then": {"features.water_connection": {"eq": true}},
+     "message": "the ice maker needs a fixed water connection"},
+    {"id": "FF-R02", "when": {"features.vacation_mode": {"eq": true}},
+     "then": {"features.super_cool": {"ne": true}, "features.super_freeze": {"ne": true}},
+     "message": "vacation mode cannot run together with super cool or super freeze"},
+    {"id": "FF-R03", "when": {"features.super_freeze": {"eq": true}},
+     "then": {"compartments.freezer_c": {"max": -18}},
+     "message": "super freeze needs the freezer set to -18 °C or colder"},
+    {"id": "FF-R04", "when": {"energy_class": {"in": ["A", "B"]}},
+     "then": {"heater_power_w": {"max": 250}},
+     "message": "energy class A and B models use a defrost heater of 250 W or less"}
+  ],
+  "checks": ["market_electrical", "power_budget", "firmware_features", "firmware_catalog"],
+  "firmware_features": {"features.ice_maker": "2.0.0"}
+}
