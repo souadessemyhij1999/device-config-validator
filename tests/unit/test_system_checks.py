@@ -107,4 +107,4 @@ def test_no_catalog_means_no_catalog_check():
 def test_system_checks_skip_inputs_that_already_failed_field_checks(catalog, path, value):
     # the field check reports these; system checks must neither crash nor add a second complaint
     issues = run_system_checks(set_path(GOOD, path, value), RULES, catalog)
-    assert all(i.code not in {"E302", "E303", "E304", "E305"} for i in issues) or path == "market"
+    assert all(i.code not in {"E302", "E303", "E304", "E305"} for i in issues)
