@@ -45,12 +45,12 @@ def test_unknown_device_type_without_a_close_match_lists_all(validator, valid_co
 
 def test_field_rule_and_system_problems_are_all_reported_together(validator, valid_config):
     config = valid_config("washing_machine_de", **{
-        "drum_capacity_kg": 4,                 # E201 (and steam needs >= 8 kg -> E301)
+        "drum_capacity_kg": 4,                 # E201 (the steam rule on the same field stays quiet)
         "heater_power_w": 2400,                # E303 over budget
         "market": "US",                        # E302 x2: 230 V / 50 Hz are not US
     })
     codes = sorted(i.code for i in validator.validate(config).issues)
-    assert codes == ["E201", "E301", "E302", "E302", "E303"]
+    assert codes == ["E201", "E302", "E302", "E303"]
 
 
 def test_validator_uses_the_injected_catalog(valid_config):

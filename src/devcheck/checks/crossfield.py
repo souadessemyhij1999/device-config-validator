@@ -6,8 +6,9 @@
 A rule applies when all of its `when` conditions hold (a condition on a missing field never holds). Each `then`
 constraint that fails becomes one E301 issue on that field. `compare` relates two fields to each other.
 
-Values with the wrong type are skipped here: the field check already reported them, and comparing "1200" with
-800 would either crash or report the same mistake twice.
+Values that failed their own field check are skipped here, and so are required fields that are missing: the
+field check already reported them. Comparing "1200" with 800 would crash, and flagging a 2000 rpm spin both as
+"above the maximum" and as "too fast for wool" would report one mistake twice.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import operator
 from ..issues import Issue, Severity
 from ..paths import MISSING, get_path
 from ..rules import RuleSet
-from .fields import fmt, typed_value
+from .fields import fmt, valid_value
 
 CONDITIONS = {
     "eq": lambda v, x: v == x,
@@ -88,8 +89,11 @@ def check_rules(config: dict, rules: RuleSet) -> list[Issue]:
                 continue
             for path, constraint in rule.get("then", {}).items():
                 value = get_path(config, path)
-                if value is not MISSING and typed_value(config, rules, path) is MISSING:
-                    continue                              # present but wrongly typed: already an E102
+                spec = rules.fields.get(path)
+                if value is not MISSING and valid_value(config, rules, path) is MISSING:
+                    continue                              # the field check already reported this value
+                if value is MISSING and spec is not None and spec.required:
+                    continue                              # already an E101
                 problem = _violation(constraint, value)
                 if problem:
                     issues.append(Issue("E301", Severity.ERROR, path, rule.get("message", f"rule {rid} violated"),
@@ -103,7 +107,7 @@ def check_rules(config: dict, rules: RuleSet) -> list[Issue]:
 
 def _compare(config, rules, rule, rid) -> list[Issue]:
     left, op, right = rule["compare"]
-    a, b = typed_value(config, rules, left), typed_value(config, rules, right)
+    a, b = valid_value(config, rules, left), valid_value(config, rules, right)
     if a is MISSING or b is MISSING:
         return []
     if op not in COMPARE:

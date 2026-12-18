@@ -35,6 +35,17 @@ def typed_value(config: dict, rules: RuleSet, path: str):
     return value
 
 
+def valid_value(config: dict, rules: RuleSet, path: str):
+    """The value at path if it passes every check of its own field (type, limits, allowed values, format),
+    otherwise MISSING. Cross-field rules and system checks use this so that one mistake is reported once:
+    a 2000 rpm spin is 'above the maximum', not also 'too fast for wool'."""
+    value = typed_value(config, rules, path)
+    spec = rules.fields.get(path)
+    if value is MISSING or (spec is not None and check_value(path, value, spec)):
+        return MISSING
+    return value
+
+
 def fmt(value, unit: str = "") -> str:
     if isinstance(value, float) and value.is_integer():
         value = int(value)

@@ -120,7 +120,7 @@ def oven(rng):
 def fridge_freezer(rng):
     model = rng.choice(["FF-186", "FF-203"])
     fw = rng.choice(FIRMWARE[model])
-    market, el = _supply(rng, [2, 3, 5], [3, 5])
+    market, el = _supply(rng, [2, 3, 5], [5])        # 120 V x 3 A cannot carry a 350 W defrost heater
     energy = rng.choice("ABCDE")
     super_freeze = rng.random() < 0.3
     vacation = not super_freeze and rng.random() < 0.2
