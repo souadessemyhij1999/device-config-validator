@@ -12,7 +12,7 @@ def test_loads_a_valid_json_object(tmp_path):
 
 
 @pytest.mark.parametrize("text,line,col", [
-    ('{"a": 1,}', 1, 9),                        # trailing comma
+    ('{"a": 1,}', 1, 8),                        # trailing comma: points at the comma itself
     ('{\n  "a": 1\n  "b": 2\n}', 3, 3),          # missing comma on line 3
     ('{"a": tru}', 1, 7),                        # bad literal
 ])
