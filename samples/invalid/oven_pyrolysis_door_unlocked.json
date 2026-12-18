@@ -1,0 +1,24 @@
+{
+  "device_type": "oven",
+  "model": "OV-71P",
+  "firmware": "4.4.1",
+  "market": "FR",
+  "electrical": {
+    "voltage_v": 230,
+    "frequency_hz": 50,
+    "max_current_a": 16
+  },
+  "heater_power_w": 3400,
+  "cavity_volume_l": 71,
+  "max_temperature_c": 300,
+  "mode": {
+    "name": "pyrolysis",
+    "target_temperature_c": 480
+  },
+  "door_lock": false,
+  "features": {
+    "steam": true,
+    "water_tank_ml": 1000,
+    "meat_probe": true
+  }
+}

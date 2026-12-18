@@ -1,0 +1,11 @@
+{
+  "device_type": "washing_machine",
+  "model": "WM-9B",
+  "firmware": "3.0.4",
+  "market": "US",
+  "electrical": {"voltage_v": 120, "frequency_hz": 60, "max_current_a": 15},
+  "heater_power_w": 1200,
+  "drum_capacity_kg": 9,
+  "program": {"name": "wool", "temperature_c": 30, "spin_rpm": 800, "duration_min": 60},
+  "features": {"steam": false, "child_lock": false}
+}

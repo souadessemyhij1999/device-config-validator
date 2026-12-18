@@ -1,0 +1,22 @@
+{
+  "device_type": "washing_machine",
+  "firmware": "3.2.0",
+  "market": "DE",
+  "electrical": {
+    "voltage_v": 230,
+    "frequency_hz": 50,
+    "max_current_a": 10
+  },
+  "heater_power_w": 2000,
+  "drum_capacity_kg": 8,
+  "program": {
+    "name": "cotton",
+    "temperature_c": 60,
+    "duration_min": 180
+  },
+  "features": {
+    "steam": true,
+    "delay_start_h": 0,
+    "child_lock": true
+  }
+}

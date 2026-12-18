@@ -1,0 +1,22 @@
+{
+  "device_type": "fridge_freezer",
+  "model": "FF-186",
+  "firmware": "2.1.0",
+  "market": "DE",
+  "electrical": {
+    "voltage_v": 230,
+    "frequency_hz": 50,
+    "max_current_a": 3
+  },
+  "heater_power_w": 200,
+  "energy_class": "B",
+  "compartments": {
+    "fridge_c": 5,
+    "freezer_c": -18
+  },
+  "features": {
+    "super_freeze": true,
+    "ice_maker": true
+  },
+  "door_alarm_s": 60
+}

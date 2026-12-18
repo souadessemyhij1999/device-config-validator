@@ -1,0 +1,13 @@
+{
+  "device_type": "oven",
+  "model": "OV-65C",
+  "firmware": "3.6.0",
+  "market": "UK",
+  "electrical": {"voltage_v": 240, "frequency_hz": 50, "max_current_a": 13},
+  "heater_power_w": 2900,
+  "cavity_volume_l": 65,
+  "max_temperature_c": 275,
+  "mode": {"name": "pyrolysis", "target_temperature_c": 480},
+  "door_lock": true,
+  "features": {"steam": false, "meat_probe": false}
+}

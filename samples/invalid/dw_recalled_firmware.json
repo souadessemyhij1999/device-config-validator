@@ -1,0 +1,27 @@
+{
+  "device_type": "dishwasher",
+  "model": "DW-14S",
+  "firmware": "2.0.1",
+  "market": "DE",
+  "electrical": {
+    "voltage_v": 230,
+    "frequency_hz": 50,
+    "max_current_a": 10
+  },
+  "heater_power_w": 2000,
+  "place_settings": 14,
+  "program": {
+    "name": "eco_50",
+    "temperature_c": 50,
+    "half_load": false
+  },
+  "water": {
+    "hardness_dh": 16,
+    "salt_enabled": true,
+    "rinse_aid_level": 3
+  },
+  "features": {
+    "auto_door_open": false,
+    "delay_start_h": 3
+  }
+}

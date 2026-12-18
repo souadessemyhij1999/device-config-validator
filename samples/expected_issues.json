@@ -1,0 +1,64 @@
+{
+  "invalid/broken_syntax.json": [
+    "E001"
+  ],
+  "invalid/dw_hard_water_without_salt.json": [
+    "E301"
+  ],
+  "invalid/dw_recalled_firmware.json": [
+    "E305"
+  ],
+  "invalid/dw_typos.json": [
+    "E101",
+    "E102",
+    "W401"
+  ],
+  "invalid/ff_ice_maker_without_water.json": [
+    "E301"
+  ],
+  "invalid/ff_unknown_device_type.json": [
+    "E011"
+  ],
+  "invalid/no_device_type.json": [
+    "E010"
+  ],
+  "invalid/oven_out_of_range.json": [
+    "E201",
+    "E202",
+    "E203"
+  ],
+  "invalid/oven_pyrolysis_door_unlocked.json": [
+    "E301",
+    "E301"
+  ],
+  "invalid/oven_target_above_rating.json": [
+    "E301"
+  ],
+  "invalid/wm_heater_over_budget.json": [
+    "E303"
+  ],
+  "invalid/wm_missing_fields.json": [
+    "E101",
+    "E101"
+  ],
+  "invalid/wm_steam_needs_newer_firmware.json": [
+    "E304"
+  ],
+  "invalid/wm_us_unit_on_eu_supply.json": [
+    "E302",
+    "E302"
+  ],
+  "invalid/wm_wool_spin_too_fast.json": [
+    "E301",
+    "E301"
+  ],
+  "valid/dishwasher_de.json": [],
+  "valid/fridge_freezer_de.json": [],
+  "valid/oven_fr_steam.json": [],
+  "valid/oven_uk_pyrolysis.json": [],
+  "valid/washing_machine_de.json": [],
+  "valid/washing_machine_us_wool.json": [],
+  "warnings/ff_unknown_model.json": [
+    "W502"
+  ]
+}
