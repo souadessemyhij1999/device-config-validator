@@ -85,7 +85,10 @@ def check_rules(config: dict, rules: RuleSet) -> list[Issue]:
     for rule in rules.rules:
         rid = rule.get("id", "?")
         try:
-            if not all(condition_holds(cond, get_path(config, path)) for path, cond in rule.get("when", {}).items()):
+            # conditions only see values that passed their own field check: an out-of-range hardness of 80 dH
+            # is reported once, as E202, and does not also trigger "hard water needs salt"
+            if not all(condition_holds(cond, _condition_value(config, rules, path))
+                       for path, cond in rule.get("when", {}).items()):
                 continue
             for path, constraint in rule.get("then", {}).items():
                 value = get_path(config, path)
@@ -103,6 +106,10 @@ def check_rules(config: dict, rules: RuleSet) -> list[Issue]:
         except ValueError as exc:
             raise ValueError(f"rule {rid}: {exc}") from exc
     return issues
+
+
+def _condition_value(config: dict, rules: RuleSet, path: str):
+    return valid_value(config, rules, path) if path in rules.fields else get_path(config, path)
 
 
 def _compare(config, rules, rule, rid) -> list[Issue]:
