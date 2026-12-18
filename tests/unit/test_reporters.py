@@ -56,13 +56,21 @@ def test_junit_escapes_xml_special_characters():
     ET.fromstring(render([r], "junit"))          # must still parse
 
 
-def test_github_annotations(tmp_path):
-    f = tmp_path / "wm.json"
-    f.write_text('{\n  "program": {\n    "spin_rpm": 1200\n  }\n}\n')
-    r = Report(str(f), "washing_machine", [BAD.issues[0], BAD.issues[1]])
+def test_github_annotations(tmp_path, monkeypatch):
+    # a relative path, as in CI: an absolute Windows path has "C:" in it, which the format escapes as %3A
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "wm.json").write_text('{\n  "program": {\n    "spin_rpm": 1200\n  }\n}\n')
+    r = Report("wm.json", "washing_machine", [BAD.issues[0], BAD.issues[1]])
     lines = render([r], "github").splitlines()
-    assert lines[0].startswith(f"::error file={f},line=3,title=E301 program.spin_rpm::")
+    assert lines[0].startswith("::error file=wm.json,line=3,title=E301 program.spin_rpm::")
     assert lines[1].startswith("::warning ")
+
+
+def test_github_annotation_properties_are_escaped():
+    r = Report("C:\\cfg\\a,b.json", "oven", [Issue("E101", Severity.ERROR, "model", "missing\nline")])
+    line = render([r], "github").strip()
+    assert line.startswith("::error file=C%3A\\cfg\\a%2Cb.json,")
+    assert line.endswith("::missing%0Aline")
 
 
 def test_github_annotation_for_broken_json_uses_the_parser_line():
